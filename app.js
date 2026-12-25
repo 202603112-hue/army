@@ -263,7 +263,8 @@
       g.appendChild(gh);
       o.agents.forEach(function (a) {
         var row = el("div", "row");
-        var left = el("div", null, '<div class="rn">' + (a.name || "") + '</div><div class="rr">' + (a.role || "") + (a.note ? " · " + a.note : "") + "</div>");
+        var sub = (a.role && a.role !== a.name) ? a.role : "";
+        var left = el("div", null, '<div class="rn">' + (a.name || "") + '</div>' + (sub || a.note ? '<div class="rr">' + sub + (sub && a.note ? " · " : "") + (a.note || "") + "</div>" : ""));
         row.appendChild(left);
         row.appendChild(el("span", "pill " + (a.status || "waiting"), '<i></i>' + (LABEL[a.status] || LABEL.waiting)));
         g.appendChild(row);
