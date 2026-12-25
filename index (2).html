@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05080f">
+<title>جيش بودي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05080f;
+    --bg-2:#070c17;
+    --panel:#0b1220;
+    --panel-2:#0e1729;
+    --line:rgba(217,178,95,.18);
+    --line-soft:rgba(255,255,255,.06);
+    --gold:#d9b25f;
+    --gold-2:#f2dba6;
+    --text:#eef2f8;
+    --muted:#8f9bb1;
+    --run:#3ddc97;
+    --stop:#ff5f6d;
+    --wait:#f5b942;
+    --done:#7aa8ff;
+    --radius:18px;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.9);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:clamp(14px,4vw,34px) clamp(12px,3.5vw,30px) 40px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1100px 520px at 85% -10%,rgba(217,178,95,.13),transparent 62%),
+      radial-gradient(900px 500px at 5% 0%,rgba(40,80,160,.16),transparent 60%),
+      radial-gradient(700px 420px at 50% 110%,rgba(217,178,95,.06),transparent 65%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 20%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 20%,#000 30%,transparent 78%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  header{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:linear-gradient(160deg,rgba(14,23,41,.96),rgba(7,12,23,.96));
+    box-shadow:var(--shadow);
+    padding:clamp(18px,4.4vw,30px);
+    position:relative;
+    overflow:hidden;
+    animation:rise .7s cubic-bezier(.2,.7,.2,1) both;
+  }
+  header::before{
+    content:"";position:absolute;inset-inline:0;top:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),var(--gold-2),var(--gold),transparent);
+    opacity:.85;
+  }
+  header::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(520px 180px at 78% 0%,rgba(217,178,95,.10),transparent 70%);
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .emblem{
+    width:clamp(46px,11vw,58px);height:clamp(46px,11vw,58px);flex:0 0 auto;
+    display:grid;place-items:center;border-radius:14px;
+    background:linear-gradient(150deg,rgba(217,178,95,.20),rgba(217,178,95,.04));
+    border:1px solid rgba(217,178,95,.38);
+    box-shadow:inset 0 0 22px rgba(217,178,95,.12);
+  }
+  .emblem svg{width:60%;height:60%;display:block}
+  h1{
+    font-size:clamp(26px,7.4vw,42px);
+    font-weight:700;
+    letter-spacing:-.4px;
+    line-height:1.15;
+    background:linear-gradient(100deg,var(--gold-2),var(--gold) 45%,#b98f3e 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .kicker{
+    font-size:clamp(10px,2.9vw,12px);
+    letter-spacing:2.4px;
+    color:var(--muted);
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  .updated{
+    margin-top:16px;display:inline-flex;align-items:center;gap:8px;
+    font-size:clamp(12px,3.4vw,13.5px);color:var(--muted);
+    border:1px solid var(--line-soft);border-radius:999px;
+    padding:6px 13px;background:rgba(255,255,255,.02);
+  }
+  .updated .live{
+    width:7px;height:7px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 0 0 rgba(217,178,95,.55);animation:ping 2.4s ease-out infinite;
+  }
+  .totals{
+    margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .total{
+    border:1px solid var(--line-soft);border-radius:14px;
+    padding:12px 14px;background:linear-gradient(170deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  }
+  .total b{font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+  .total span{font-size:clamp(11.5px,3.2vw,13px);color:var(--muted)}
+  .total.run b{color:var(--run)} .total.stop b{color:var(--stop)}
+  .total.done b{color:var(--done)} .total.all b{color:var(--gold-2)}
+
+  /* ---------- grid ---------- */
+  .section-title{
+    display:flex;align-items:center;gap:12px;
+    margin:30px 2px 14px;
+  }
+  .section-title h2{
+    font-size:clamp(14px,4vw,16px);font-weight:600;color:var(--gold-2);
+    letter-spacing:.4px;white-space:nowrap;
+  }
+  .section-title .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+
+  .card{
+    position:relative;border:1px solid var(--line-soft);border-radius:var(--radius);
+    background:linear-gradient(165deg,var(--panel-2),var(--panel) 60%,#080e1a);
+    padding:18px 16px 16px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;
+    animation:rise .6s cubic-bezier(.2,.7,.2,1) both;
+    animation-delay:calc(var(--i,0) * 65ms + 120ms);
+  }
+  .card::before{
+    content:"";position:absolute;inset-inline:0;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(217,178,95,.55),transparent);
+    opacity:.5;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(420px 160px at 90% -20%,rgba(217,178,95,.14),transparent 70%);
+    transition:opacity .4s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 26px 50px -26px rgba(0,0,0,.95)}
+  .card:hover::after{opacity:1}
+  .card[data-status="run"]{border-inline-start:3px solid var(--run)}
+  .card[data-status="stop"]{border-inline-start:3px solid var(--stop)}
+  .card[data-status="wait"]{border-inline-start:3px solid var(--wait)}
+  .card[data-status="done"]{border-inline-start:3px solid var(--done)}
+
+  .card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .idx{
+    font-size:11.5px;font-weight:600;letter-spacing:1px;color:var(--gold);
+    border:1px solid rgba(217,178,95,.32);border-radius:8px;
+    padding:3px 8px;background:rgba(217,178,95,.07);font-variant-numeric:tabular-nums;
+  }
+  .name{font-size:clamp(15.5px,4.4vw,17.5px);font-weight:600;letter-spacing:-.2px;flex:1;min-width:0}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 11px;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .pill i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
+  .pill.run{color:var(--run);background:rgba(61,220,151,.09);border-color:rgba(61,220,151,.28)}
+  .pill.run i{animation:blink 1.8s ease-in-out infinite}
+  .pill.stop{color:var(--stop);background:rgba(255,95,109,.09);border-color:rgba(255,95,109,.28)}
+  .pill.wait{color:var(--wait);background:rgba(245,185,66,.10);border-color:rgba(245,185,66,.30)}
+  .pill.done{color:var(--done);background:rgba(122,168,255,.10);border-color:rgba(122,168,255,.30)}
+
+  .sub{
+    margin-top:9px;font-size:11.5px;color:var(--wait);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .sub::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8}
+
+  .metrics{
+    margin-top:14px;display:grid;gap:9px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .metric{
+    border:1px solid var(--line-soft);border-radius:12px;
+    background:rgba(255,255,255,.022);
+    padding:9px 11px;min-width:0;
+  }
+  .metric .num{
+    display:block;font-size:clamp(19px,5.6vw,23px);font-weight:700;line-height:1.15;
+    color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.5px;
+  }
+  .metric .lbl{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.35}
+  .metric.hl .num{color:var(--gold-2)}
+  .metric.zero .num{color:var(--muted)}
+
+  .note{
+    margin-top:12px;font-size:12.5px;color:var(--muted);
+    border-top:1px dashed rgba(255,255,255,.07);padding-top:11px;
+    display:flex;gap:8px;align-items:flex-start;
+  }
+  .note .bar{width:3px;border-radius:3px;background:var(--gold);opacity:.65;align-self:stretch;flex:0 0 3px}
+  .note.warn .bar{background:var(--wait)}
+  .note.stop .bar{background:var(--stop)}
+
+  footer{
+    margin:30px auto 0;max-width:1180px;text-align:center;
+    font-size:11px;color:rgba(143,155,177,.55);letter-spacing:1.6px;
+  }
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(217,178,95,.5)}70%{box-shadow:0 0 0 9px rgba(217,178,95,0)}100%{box-shadow:0 0 0 0 rgba(217,178,95,0)}}
+
+  @media (min-width:560px){
+    .totals{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (min-width:820px){
+    header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(20px,4vw,40px)}
+    .totals{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));min-width:330px;max-width:420px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{padding:20px 20px 18px}
+    .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  }
+  @media (min-width:1080px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card.span-2{grid-column:span 2}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="head-main">
+    <div class="brand">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="24" y2="24">
+              <stop offset="0" stop-color="#f2dba6"/><stop offset="1" stop-color="#b98f3e"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2.6l2.5 5.5 6 .6-4.5 4 1.3 5.9L12 15.6 6.7 18.6 8 12.7 3.5 8.7l6-.6z"/>
+          <path d="M7.6 21.4h8.8"/>
+        </svg>
+      </div>
+      <div>
+        <h1>جيش بودي</h1>
+        <div class="kicker">Army Dashboard</div>
+      </div>
+    </div>
+
+    <div class="updated">
+      <span class="live" aria-hidden="true"></span>
+      آخر تحديث: ٢٥ ديسمبر ٢٠٢٦، ٢:٣٠ ص
+    </div>
+    </div>
+
+    <div class="totals">
+      <div class="total all"><b>٨</b><span>وحدات</span></div>
+      <div class="total run"><b>٤</b><span>شغالة</span></div>
+      <div class="total stop"><b>٣</b><span>واقفة</span></div>
+      <div class="total done"><b>١</b><span>خلصت</span></div>
+    </div>
+  </header>
+
+  <div class="section-title">
+    <h2>الوحدات</h2>
+    <div class="rule"></div>
+  </div>
+
+  <main class="grid">
+
+    <!-- 01 -->
+    <article class="card" data-status="run" style="--i:0">
+      <div class="card-top">
+        <span class="idx">٠١</span>
+        <h3 class="name">تيك توك</h3>
+        <span class="pill run"><i></i>شغالة</span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="num">٥</span><span class="lbl">فيديوهات النهاردة</span></div>
+        <div class="metric hl"><span class="num">٤٤٢</span><span class="lbl">مشاهدة</span></div>
+        <div class="metric zero"><span class="num">٠</span><span class="lbl">متابعين جداد</span></div>
+        <div class="metric"><span class="num">١٠٣</span><span class="lbl">أحسن فيديو (مشاهدة)</span></div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="card" data-status="stop" style="--i:1">
+      <div class="card-top">
+        <span class="idx">٠٢</span>
+        <h3 class="name">الحساب الأول (فيسبوك)</h3>
+        <span class="pill stop"><i></i>واقف</span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="num">٩</span><span class="lbl">بوستات نزلت النهاردة</span></div>
+        <div class="metric"><span class="num">٣</span><span class="lbl">اتوافقوا من الأدمن</span></div>
+      </div>
+      <p class="note stop"><span class="bar"></span><span>واقف بأمر بودي بعد تحذير أمان.</span></p>
+    </article>
+
+    <!-- 03 -->
+    <article class="card" data-status="stop" style="--i:2">
+      <div class="card-top">
+        <span class="idx">٠٣</span>
+        <h3 class="name">الحساب التاني (فيسبوك)</h3>
+        <span class="pill stop"><i></i>واقفة</span>
+      </div>
+      <p class="sub">جلسة متعثرة</p>
+      <div class="metrics">
+        <div class="metric"><span class="num">٨</span><span class="lbl">بوستات نزلت النهاردة</span></div>
+        <div class="metric"><span class="num">١</span><span class="lbl">ريل جاهز</span></div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="card" data-status="run" style="--i:3">
+      <div class="card-top">
+        <span class="idx">٠٤</span>
+        <h3 class="name">ماركت بليس</h3>
+        <span class="pill run"><i></i>شغالة</span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="num">٢</span><span class="lbl">لستتين لايف</span></div>
+        <div class="metric zero"><span class="num">٠</span><span class="lbl">نقرة</span></div>
+        <div class="metric zero"><span class="num">٠</span><span class="lbl">رسالة مشتري</span></div>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="card" data-status="run" style="--i:4">
+      <div class="card-top">
+        <span class="idx">٠٥</span>
+        <h3 class="name">المتجر (ثقة ستور)</h3>
+        <span class="pill run"><i></i>شغالة</span>
+      </div>
+      <div class="metrics">
+        <div class="metric zero"><span class="num">٠</span><span class="lbl">أوردر من أول يوم</span></div>
+        <div class="metric"><span class="num">٢</span><span class="lbl">صفحتين عرض شغالين</span></div>
+      </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="card" data-status="run" style="--i:5">
+      <div class="card-top">
+        <span class="idx">٠٦</span>
+        <h3 class="name">مراقب الدرجات (الباور كامبس)</h3>
+        <span class="pill run"><i></i>شغالة</span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="num">١١ ص</span><span class="lbl">فحص يومي</span></div>
+        <div class="metric zero"><span class="num">٠</span><span class="lbl">درجات جديدة</span></div>
+      </div>
+    </article>
+
+    <!-- 07 -->
+    <article class="card" data-status="done" style="--i:6">
+      <div class="card-top">
+        <span class="idx">٠٧</span>
+        <h3 class="name">لعبة «مين فيكم؟»</h3>
+        <span class="pill done"><i></i>خلصت</span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="num">٥٤</span><span class="lbl">كارت</span></div>
+        <div class="metric"><span class="num">٣٠</span><span class="lbl">كارت HARD</span></div>
+        <div class="metric"><span class="num">٣٠ ث</span><span class="lbl">فيديو</span></div>
+        <div class="metric"><span class="num">✓</span><span class="lbl">صورة إعلان</span></div>
+      </div>
+    </article>
+
+    <!-- 08 -->
+    <article class="card" data-status="stop" style="--i:7">
+      <div class="card-top">
+        <span class="idx">٠٨</span>
+        <h3 class="name">وكيل الكومنتات والرسايل</h3>
+        <span class="pill stop"><i></i>واقف</span>
+      </div>
+      <p class="sub">في انتظار موافقة</p>
+      <p class="note warn"><span class="bar"></span><span>مستني موافقة بودي على خطر الأتمتة.</span></p>
+    </article>
+
+  </main>
+
+  <footer>جيش بودي</footer>
+</div>
+</body>
+</html>
