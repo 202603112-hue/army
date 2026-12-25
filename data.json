@@ -1,0 +1,71 @@
+{
+  "updated_at": "٢٥ ديسمبر ٢٠٢٦، ٣:٢٠ ص",
+  "updated_iso": "2026-12-25T03:20:00+02:00",
+  "offices": [
+    {
+      "id": "series",
+      "name": "قسم المسلسل",
+      "kind": "office",
+      "agents": [
+        { "name": "series producer", "role": "بيكتب الحلقة الأولى", "status": "working", "note": "الفورمة العمودية ٥٥ حلقة" },
+        { "name": "series concept", "role": "الاسم والفكرة والغلاف", "status": "done", "note": "سلّم الشغل" },
+        { "name": "footage scout", "role": "فوتاج مرخّص", "status": "done", "note": "٣٠ مقطع" }
+      ]
+    },
+    {
+      "id": "store",
+      "name": "قسم المتجر والمنتجات",
+      "kind": "office",
+      "agents": [
+        { "name": "product hunter", "role": "اختيار المنتجات", "status": "done", "note": "قايمة جاهزة" },
+        { "name": "store backend", "role": "مراقبة الأوردرات", "status": "working", "note": "صفر أوردر لحد الآن" }
+      ]
+    },
+    {
+      "id": "tiktok",
+      "name": "قسم تيك توك",
+      "kind": "office",
+      "agents": [
+        { "name": "thiqa tiktok daily", "role": "بوستات يومية", "status": "working", "note": "بوستات النهاردة" }
+      ]
+    },
+    {
+      "id": "facebook",
+      "name": "قسم فيسبوك",
+      "kind": "office",
+      "agents": [
+        { "name": "facebook account 2", "role": "الحساب التاني", "status": "stopped", "note": "موقوف لحد توضيح تنبيه الدخول" },
+        { "name": "facebook comments watcher", "role": "متابعة الكومنتات", "status": "stopped", "note": "موقوف لحد توضيح تنبيه الدخول" },
+        { "name": "facebook evening peak", "role": "بوستات وقت الذروة", "status": "stopped", "note": "موقوف لحد توضيح تنبيه الدخول" }
+      ]
+    },
+    {
+      "id": "games",
+      "name": "قسم الألعاب",
+      "kind": "office",
+      "agents": [
+        { "name": "cs ai tiktok channel", "role": "قناة الألعاب", "status": "waiting", "note": "مستني رد بودي" }
+      ]
+    },
+    {
+      "id": "study",
+      "name": "قسم الدراسة والدرجات",
+      "kind": "office",
+      "agents": [
+        { "name": "powercampus grades watcher", "role": "مراقبة الدرجات", "status": "waiting", "note": "مستني درجات جديدة" }
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "مكتب التسليم",
+      "kind": "shared",
+      "agents": []
+    },
+    {
+      "id": "break",
+      "name": "البريك",
+      "kind": "shared",
+      "agents": []
+    }
+  ]
+}
