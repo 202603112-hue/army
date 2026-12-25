@@ -86,6 +86,7 @@
   .total.run b{color:var(--run)} .total.done b{color:var(--done)}
   .total.wait b{color:var(--wait)} .total.stop b{color:var(--stop)}
   .total.all b{color:var(--gold-2)}
+  .totals .total.all{grid-column:1/-1}
 
   /* section heads */
   .sec{display:flex;align-items:center;gap:10px;margin:24px 2px 11px}
@@ -140,7 +141,7 @@
   .figure .av svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .figure .nm{
     position:absolute;top:35px;left:50%;transform:translateX(-50%);
-    font-family:"IBM Plex Mono",monospace;font-size:7.5px;line-height:1.2;direction:ltr;
+    font-family:"IBM Plex Mono",monospace;font-size:8px;line-height:1.2;direction:ltr;
     white-space:nowrap;max-width:86px;overflow:hidden;text-overflow:ellipsis;text-align:center;
     color:rgba(180,192,210,.9);background:rgba(5,8,15,.62);border-radius:4px;padding:0 3px;
   }
@@ -185,13 +186,14 @@
 
   @media (min-width:600px){
     .totals{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .totals .total.all{grid-column:auto}
     .rooms{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
     .roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .room{min-height:150px}
   }
   @media (min-width:900px){
     header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(18px,4vw,36px)}
-    .totals{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));min-width:290px;max-width:350px}
+    .totals{margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));min-width:340px;max-width:430px}
     .rooms{grid-template-columns:repeat(4,minmax(0,1fr))}
     .room{min-height:164px}
     .figure{width:38px;height:38px;margin:-19px 0 0 -19px}
