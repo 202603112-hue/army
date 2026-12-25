@@ -72,7 +72,7 @@
   }
 
   function measure() {
-    var base = floorEl.getBoundingClientRect();
+    var base = walkersEl.getBoundingClientRect();
     Object.keys(rooms).forEach(function (id) {
       var b = rooms[id].el.getBoundingClientRect();
       rooms[id].rect = { x: b.left - base.left, y: b.top - base.top, w: b.width, h: b.height };
@@ -133,7 +133,7 @@
 
   function door(id) {
     var r = rooms[id].rect;
-    var base = floorEl.getBoundingClientRect();
+    var base = walkersEl.getBoundingClientRect();
     var centerY = r.y + r.h / 2;
     var isTop = centerY < (base.height / 2);
     return { x: r.x + r.w / 2, y: isTop ? r.y + r.h - 4 : r.y + 4 };
