@@ -1,6 +1,6 @@
 {
-  "updated_at": "٢٥ ديسمبر ٢٠٢٦، ٣:٣٥ ص",
-  "updated_iso": "2026-12-25T03:35:00+02:00",
+  "updated_at": "٢٥ ديسمبر ٢٠٢٦، ٣:٤٥ ص",
+  "updated_iso": "2026-12-25T03:45:00+02:00",
   "offices": [
     {
       "id": "series",
@@ -8,22 +8,25 @@
       "kind": "office",
       "agents": [
         {
-          "name": "series producer",
+          "name": "مدير المسلسل",
           "role": "بيكتب الحلقة الأولى",
           "status": "working",
-          "note": "الفورمة العمودية ٥٥ حلقة"
+          "note": "الفورمة العمودية ٥٥ حلقة",
+          "orig": "series producer"
         },
         {
-          "name": "series concept",
+          "name": "كاتب الفكرة",
           "role": "الاسم والفكرة والغلاف",
           "status": "done",
-          "note": "سلّم الشغل"
+          "note": "سلّم الشغل",
+          "orig": "series concept"
         },
         {
-          "name": "footage scout",
+          "name": "باحث الفوتاج",
           "role": "فوتاج مرخّص",
           "status": "done",
-          "note": "٣٠ مقطع"
+          "note": "٣٠ مقطع",
+          "orig": "footage scout"
         }
       ]
     },
@@ -33,16 +36,18 @@
       "kind": "office",
       "agents": [
         {
-          "name": "product hunter",
+          "name": "باحث المنتجات",
           "role": "اختيار المنتجات",
           "status": "done",
-          "note": "قايمة جاهزة"
+          "note": "قايمة جاهزة",
+          "orig": "product hunter"
         },
         {
-          "name": "store backend",
+          "name": "مشرف المتجر",
           "role": "مراقبة الأوردرات",
           "status": "working",
-          "note": "صفر أوردر لحد الآن"
+          "note": "صفر أوردر لحد الآن",
+          "orig": "store backend"
         }
       ]
     },
@@ -52,10 +57,11 @@
       "kind": "office",
       "agents": [
         {
-          "name": "thiqa tiktok daily",
+          "name": "تيك توك ثقة",
           "role": "بوستات يومية",
           "status": "working",
-          "note": "بوستات النهاردة"
+          "note": "بوستات النهاردة",
+          "orig": "thiqa tiktok daily"
         }
       ]
     },
@@ -65,22 +71,25 @@
       "kind": "office",
       "agents": [
         {
-          "name": "facebook account 2",
+          "name": "الحساب التاني",
           "role": "الحساب التاني",
           "status": "stopped",
-          "note": "موقوف لحد توضيح تنبيه الدخول"
+          "note": "موقوف لحد توضيح تنبيه الدخول",
+          "orig": "facebook account 2"
         },
         {
-          "name": "facebook comments watcher",
+          "name": "متابع التعليقات",
           "role": "متابعة الكومنتات",
           "status": "stopped",
-          "note": "موقوف لحد توضيح تنبيه الدخول"
+          "note": "موقوف لحد توضيح تنبيه الدخول",
+          "orig": "facebook comments watcher"
         },
         {
-          "name": "facebook evening peak",
+          "name": "بوستات المسا",
           "role": "بوستات وقت الذروة",
           "status": "stopped",
-          "note": "موقوف لحد توضيح تنبيه الدخول"
+          "note": "موقوف لحد توضيح تنبيه الدخول",
+          "orig": "facebook evening peak"
         }
       ]
     },
@@ -90,10 +99,11 @@
       "kind": "office",
       "agents": [
         {
-          "name": "cs ai tiktok channel",
-          "role": "قناة الألعاب",
+          "name": "قناة الألعاب",
+          "role": "محتوى الألعاب على تيك توك",
           "status": "waiting",
-          "note": "مستني رد بودي"
+          "note": "مستني رد بودي",
+          "orig": "cs ai tiktok channel"
         }
       ]
     },
@@ -103,10 +113,11 @@
       "kind": "office",
       "agents": [
         {
-          "name": "powercampus grades watcher",
+          "name": "مراقب الدرجات",
           "role": "مراقبة الدرجات",
           "status": "waiting",
-          "note": "مستني درجات جديدة"
+          "note": "مستني درجات جديدة",
+          "orig": "powercampus grades watcher"
         }
       ]
     },
