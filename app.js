@@ -79,39 +79,56 @@
     });
   }
 
-  function slots(id) {
+  function colsFor(id) {
+    var r = rooms[id] && rooms[id].rect;
+    if (!r) return 2;
+    return r.w < 230 ? 2 : 3;
+  }
+
+  function slotsFor(id, count) {
     var r = rooms[id] && rooms[id].rect;
     if (!r) return [{ x: 0, y: 0 }];
-    var top = r.y + 30, bottom = r.y + r.h - 26;
-    var cols = r.w < 150 ? 2 : (r.w < 230 ? 2 : 3);
-    var rows = 2;
+    var c = colsFor(id);
+    var n = Math.max(1, count);
+    var rows = Math.max(1, Math.ceil(n / c));
+    var top = r.y + 28, bottom = r.y + r.h - 22;
     var out = [];
     for (var row = 0; row < rows; row++) {
-      for (var c = 0; c < cols; c++) {
-        var x = r.x + r.w * ((c + 0.5) / cols);
-        var y = top + (bottom - top) * ((row + 0.5) / rows);
-        out.push({ x: x, y: y });
+      var perRow = Math.min(c, n - row * c);
+      if (perRow < 1) perRow = 1;
+      for (var i = 0; i < perRow; i++) {
+        out.push({
+          x: r.x + r.w * ((i + 0.5) / perRow),
+          y: top + (bottom - top) * ((row + 0.5) / rows)
+        });
       }
     }
     return out;
   }
 
   function slotPos(id, slot) {
-    var list = slots(id);
+    var list = slotsFor(id, (occupancy[id] || []).length || 1);
     return list[Math.min(slot, list.length - 1)] || list[0];
+  }
+
+  function relayout(id) {
+    figs.forEach(function (f) { if (f.room === id && !f.moving) place(f, true); });
   }
 
   function takeSlot(id) {
     if (!occupancy[id]) occupancy[id] = [];
-    var list = slots(id);
-    for (var i = 0; i < list.length; i++) { if (occupancy[id].indexOf(i) === -1) { occupancy[id].push(i); return i; } }
-    return 0;
+    var slot = occupancy[id].length;
+    occupancy[id].push(slot);
+    relayout(id);
+    return slot;
   }
 
   function freeSlot(id, slot) {
     if (!occupancy[id]) return;
     var i = occupancy[id].indexOf(slot);
-    if (i > -1) occupancy[id].splice(i, 1);
+    if (i > -1) { occupancy[id].splice(i, 1); }
+    occupancy[id] = occupancy[id].map(function (_, k) { return k; });
+    relayout(id);
   }
 
   function door(id) {
@@ -178,7 +195,7 @@
     if (st === "working") {
       fig.timer = setTimeout(function () {
         if (fig.room !== fig.home) { travel(fig, fig.home, function () { loop(fig); }); return; }
-        var list = slots(fig.room);
+        var list = slotsFor(fig.room, (occupancy[fig.room] || []).length || 1);
         var free = [];
         for (var i = 0; i < list.length; i++) { if (occupancy[fig.room].indexOf(i) === -1) free.push(i); }
         if (free.length) {
